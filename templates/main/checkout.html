@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Buyurtma berish{% endblock %}
+
+{% block content %}
+<h1>Buyurtmani rasmiylashtirish</h1>
+
+<form method="post" style="background:#fff; padding:20px; border-radius:8px; max-width:400px; margin-top:15px;">
+    {% csrf_token %}
+    <div style="margin-bottom:15px;">
+        <label>To'liq ism</label><br>
+        <input type="text" name="full_name" required style="width:100%; padding:8px; margin-top:5px;">
+    </div>
+    <div style="margin-bottom:15px;">
+        <label>Telefon raqam</label><br>
+        <input type="text" name="phone" required style="width:100%; padding:8px; margin-top:5px;">
+    </div>
+    <div style="margin-bottom:15px;">
+        <label>Manzil</label><br>
+        <input type="text" name="address" required style="width:100%; padding:8px; margin-top:5px;">
+    </div>
+    <button type="submit" class="btn">Buyurtmani tasdiqlash</button>
+</form>
+{% endblock %}

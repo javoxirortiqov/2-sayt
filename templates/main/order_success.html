@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Buyurtma qabul qilindi{% endblock %}
+
+{% block content %}
+<div style="background:#fff; padding:40px; border-radius:8px; text-align:center;">
+    <h1>✅ Buyurtmangiz qabul qilindi!</h1>
+    <p>Tez orada operatorlarimiz siz bilan bog'lanishadi.</p>
+    <a href="{% url 'product_list' %}" class="btn" style="margin-top:15px;">Xaridni davom ettirish</a>
+</div>
+{% endblock %}

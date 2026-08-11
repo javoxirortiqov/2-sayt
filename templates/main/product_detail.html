@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div style="display:flex; gap:30px; background:#fff; padding:20px; border-radius:8px;">
+    <div style="flex:1;">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width:100%; border-radius:8px;">
+        {% else %}
+        <div style="width:100%; height:300px; background:#ddd;"></div>
+        {% endif %}
+    </div>
+    <div style="flex:1;">
+        <h1>{{ product.name }}</h1>
+        <p style="color:#888;">{{ product.category.name }}</p>
+        <p style="margin:15px 0;">{{ product.description }}</p>
+        <p style="font-size:22px; font-weight:bold;">{{ product.price }} so'm</p>
+        <p>Omborda: {{ product.stock }} dona</p>
+
+        <form method="post" action="{% url 'add_to_cart' product.id %}" style="margin-top:15px;">
+            {% csrf_token %}
+            <button type="submit" class="btn">Savatga qo'shish</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

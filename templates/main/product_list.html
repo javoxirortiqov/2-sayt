@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Mahsulotlar{% endblock %}
+
+{% block content %}
+<h1>Mahsulotlar</h1>
+
+<div style="margin: 15px 0;">
+    <a href="{% url 'product_list' %}" class="btn">Barchasi</a>
+    {% for cat in categories %}
+    <a href="?category={{ cat.id }}" class="btn">{{ cat.name }}</a>
+    {% endfor %}
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+    {% for product in products %}
+    <div style="background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width:100%; height:180px; object-fit:cover;">
+        {% else %}
+        <div style="width:100%; height:180px; background:#ddd; display:flex; align-items:center; justify-content:center;">Rasm yo'q</div>
+        {% endif %}
+        <div style="padding: 12px;">
+            <h3>{{ product.name }}</h3>
+            <p style="color:#888; font-size:14px;">{{ product.category.name }}</p>
+            <p style="font-weight:bold; margin:8px 0;">{{ product.price }} so'm</p>
+            <a href="{% url 'product_detail' product.slug %}" class="btn">Batafsil</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Hozircha mahsulotlar yo'q.</p>
+    {% endfor %}
+</div>
+{% endblock %}
