@@ -16,7 +16,7 @@ def product_list(request):
         'products': products,
         'categories': categories,
     }
-    return render(request, 'main/product_list.html', context)
+    return render(request, 'main/product_list.html', context)   # ← shu qatorni tekshiring
 
 
 def product_detail(request, slug):
